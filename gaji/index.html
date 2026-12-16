@@ -49,7 +49,8 @@ details .m{padding-bottom:18px}
 .balang dt{font-weight:700}.balang dt small{display:block;font-weight:400;font-size:16px}
 .balang dd{margin:0;font-weight:800;font-size:22px;white-space:nowrap}
 .k{width:18px;height:18px;border-radius:5px;margin-top:5px}
-.c1{background:var(--biru)}.c2{background:var(--jambu)}.c3{background:var(--teal)}.c4{background:var(--kuning)}
+.c1{background:var(--biru)}.c2{background:var(--jambu)}.c3{background:var(--teal)}.c4{background:var(--kuning)}.c5{background:#7A4FC4}
+#upahp{display:grid;gap:18px}#slip{margin-top:20px;background:#fff;border-radius:12px;padding:16px}#slip h3{margin:0 0 6px;font-size:20px;color:var(--ungu)}#slip h4{margin:14px 0 2px;font-size:18px}#slip p{font-size:16px}#slip dl{margin:0}#slip dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--garis)}#slip dd{margin:0;font-weight:700;white-space:nowrap}#slip .jum{font-weight:800}[hidden]{display:none!important}
 .sasaran{margin-top:20px;background:#fff;border-radius:12px;padding:16px}
 .sasaran b{display:block;font-size:34px;line-height:1.15;color:var(--ungu)}
 footer{background:var(--ink);color:#fff;padding:30px 0;font-size:17px}footer p+p{margin-top:10px}footer a{color:var(--kuning)}
@@ -59,7 +60,7 @@ footer{background:var(--ink);color:#fff;padding:30px 0;font-size:17px}footer p+p
 <body>
 <header><div class="w"><a href="../">Kembali ke mybisnes</a><h1>Gaji saya berapa?</h1><p>Asingkan upah sendiri, dan tahu berapa perlu dijual setiap hari.</p></div></header>
 <div class="jenis"><div class="w"><label for="jenis">Mula dengan contoh, kemudian tukar kepada angka anda</label>
-<select id="jenis"><option value="nasi">Gerai nasi lemak (Kak Yah)</option><option value="gunting">Gunting rambut</option><option value="jahit">Upah jahit</option><option value="pasar">Pasar malam</option><option value="makan">Kedai makan</option><option value="sendiri">Angka saya sendiri</option></select></div></div>
+<select id="jenis"><option value="nasi">Gerai nasi lemak (Kak Yah)</option><option value="gunting">Gunting rambut</option><option value="jahit">Upah jahit</option><option value="pasar">Pasar malam</option><option value="keluarga">Pasar malam sekeluarga (3 orang)</option><option value="makan">Kedai makan</option><option value="sendiri">Angka saya sendiri</option></select></div></div>
 <main class="w susun">
 <form class="isi" onsubmit="return false">
 <fieldset><legend><h2>Jualan sehari</h2></legend>
@@ -68,12 +69,17 @@ footer{background:var(--ink);color:#fff;padding:30px 0;font-size:17px}footer p+p
 </fieldset>
 <fieldset><legend><h2>Duit keluar sehari</h2></legend>
 <div class="m"><label for="bahan">Bahan dan bungkusan (RM)</label><small>Lagi banyak jual, lagi banyak kos ini</small><div class="ubah"><input id="bahan" type="number" inputmode="decimal" min="0" step="any" data-l="5"></div></div>
-<div class="m"><label for="tetap">Sewa, minyak, bil dan pembantu (RM)</label><small>Bayaran bulanan? Bahagi dengan hari berniaga</small><div class="ubah"><input id="tetap" type="number" inputmode="decimal" min="0" step="any" data-l="5"></div></div>
+<div class="m"><label for="tetap">Sewa, minyak dan bil (RM)</label><small>Bayaran bulanan? Bahagi dengan hari berniaga</small><div class="ubah"><input id="tetap" type="number" inputmode="decimal" min="0" step="any" data-l="5"></div></div>
+</fieldset>
+<fieldset><legend><h2>Pekerja</h2></legend>
+<div class="m"><label for="orang">Berapa orang pekerja?</label><small>Jangan kira diri sendiri. Isteri, suami atau anak yang bekerja pun dikira</small><div class="ubah"><input id="orang" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" data-l="1"></div></div>
+<div id="upahp"></div>
+<div class="m" id="mc" hidden><label for="carump">KWSP, PERKESO dan SIP pekerja</label><select id="carump"><option value="1">Kira sekali</option><option value="0">Jangan kira, bandingkan sahaja</option></select></div>
 </fieldset>
 <fieldset><legend><h2>Upah saya</h2></legend>
 <div class="m"><label for="gaji">Upah yang saya mahu sebulan (RM)</label><div class="ubah"><input id="gaji" type="number" inputmode="decimal" min="0" step="any" data-l="50"></div></div>
 <div class="m"><label for="hari">Hari berniaga sebulan</label><div class="ubah"><input id="hari" type="number" inputmode="numeric" min="1" max="31" step="1" data-l="1"></div></div>
-<details id="carum"><summary>Tambah simpanan KWSP dan PERKESO</summary>
+<details id="carum"><summary>Tambah KWSP dan PERKESO untuk diri sendiri</summary>
 <div class="m"><label for="kwsp">KWSP i-Saraan sebulan (RM)</label><small>Sukarela. Mula ikut mampu. Ahli i-Saraan yang layak dapat tambahan 20% daripada kerajaan, had RM500 setahun.</small><div class="ubah"><input id="kwsp" type="number" inputmode="decimal" min="0" step="any" data-l="10"></div></div>
 <div class="m"><label for="perkeso">PERKESO LINDUNG Kendiri</label><select id="perkeso"><option value="0">Belum ambil</option><option value="13.1">Pelan 1: RM13.10 sebulan</option><option value="19.4">Pelan 2: RM19.40 sebulan</option><option value="36.9">Pelan 3: RM36.90 sebulan</option><option value="49.4">Pelan 4: RM49.40 sebulan</option></select></div>
 </details>
@@ -81,48 +87,69 @@ footer{background:var(--ink);color:#fff;padding:30px 0;font-size:17px}footer p+p
 </form>
 <section class="hasil" aria-labelledby="th"><h2 id="th" style="margin-bottom:14px">Malam ini, asingkan begini</h2>
 <div aria-live="polite"><p class="status" id="status"></p><p class="pesan" id="pesan"></p></div>
-<div class="jalur" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i><i class="c4" id="b4"></i></div>
+<div class="jalur" aria-hidden="true"><i class="c1" id="b1"></i><i class="c5" id="b5"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i><i class="c4" id="b4"></i></div>
 <dl class="balang">
 <div><span class="k c1"></span><dt>Modal esok<small>Bahan, sewa, minyak. Asingkan dahulu</small></dt><dd id="o1"></dd></div>
+<div id="r5"><span class="k c5"></span><dt>Pekerja<small id="n5"></small></dt><dd id="o5"></dd></div>
 <div><span class="k c2"></span><dt>Upah saya<small>Ini baru duit rumah</small></dt><dd id="o2"></dd></div>
-<div id="r3"><span class="k c3"></span><dt>KWSP dan PERKESO<small>Bayar sekali sebulan</small></dt><dd id="o3"></dd></div>
+<div id="r3"><span class="k c3"></span><dt>KWSP dan PERKESO saya<small>Bayar sekali sebulan</small></dt><dd id="o3"></dd></div>
 <div><span class="k c4"></span><dt>Simpanan bisnes<small>Lesen, alat rosak, hari tak jual</small></dt><dd id="o4"></dd></div>
 </dl>
-<div class="sasaran"><span>Jualan minimum sehari untuk dapat upah penuh</span><b id="min"></b><span id="unit"></span></div>
+<div class="sasaran"><span>Jualan minimum sehari untuk bayar semua upah</span><b id="min"></b><span id="unit"></span></div>
+<div id="slip" hidden></div>
 </section>
 </main>
-<footer><div class="w"><p>Angka contoh adalah untuk latihan. Guna angka daripada rekod anda sendiri.</p><p>Maklumat KWSP dan PERKESO disemak pada 16 Disember 2026 dan boleh berubah. Sahkan dengan <a href="https://www.kwsp.gov.my/">KWSP</a> dan <a href="https://www.perkeso.gov.my/">PERKESO</a>.</p><p>Angka yang anda isi disimpan dalam telefon anda sahaja.</p></div></footer>
+<footer><div class="w"><p>Angka contoh adalah untuk latihan. Guna angka daripada rekod anda sendiri.</p><p>Caruman pekerja ialah anggaran untuk warganegara berumur 18 hingga 59 tahun: KWSP majikan 13% (12% jika gaji melebihi RM5,000) dan pekerja 11%, PERKESO 1.75% dan 0.5%, SIP 0.2% dan 0.2%. Potongan LINDUNG 24 Jam sebanyak 0.75% daripada gaji pekerja belum dikira. Semak dengan PERKESO jika pekerja ialah ahli keluarga, warga asing, atau berumur bawah 18 atau 60 tahun ke atas.</p><p>Maklumat KWSP dan PERKESO disemak pada 17 Disember 2026 dan boleh berubah. Sahkan dengan <a href="https://www.kwsp.gov.my/">KWSP</a> dan <a href="https://www.perkeso.gov.my/">PERKESO</a>.</p><p>Angka yang anda isi disimpan dalam telefon anda sahaja.</p></div></footer>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},M=['jualan','harga','bahan','tetap','gaji','hari','kwsp','perkeso'];
 // [jualan, harga, bahan, kos tetap, upah sebulan, hari]
-var T={nasi:[200,5,132,15,1040,26],gunting:[180,15,10,25,1700,26],jahit:[120,60,16,14,1500,24],pasar:[500,10,220,45,1700,16],makan:[900,12,400,150,2500,26]},K='mybisnes:gaji';
-M.slice(0,7).forEach(function(i){var x=$(i),l=+x.dataset.l,n=x.closest('.m').querySelector('label').textContent;
+var T={nasi:[200,5,132,15,1040,26],gunting:[180,15,10,25,1700,26],jahit:[120,60,16,14,1500,24],pasar:[500,10,220,45,1700,16],keluarga:[500,10,220,45,1280,16],makan:[900,12,400,150,2500,26]},W={keluarga:[['isteri',80],['anak',40]]},KP='mybisnes:gaji:pekerja',P=[],K='mybisnes:gaji';
+function butang(i,f){var x=$(i),l=+x.dataset.l,n=x.closest('.m').querySelector('label').textContent;
  [-1,1].forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s<0?'−':'+';b.setAttribute('aria-label',(s<0?'Kurangkan ':'Tambah ')+n);
-  b.onclick=function(){x.value=Math.max(i==='hari'?1:0,Math.round(((+x.value||0)+s*l)*100)/100);if(i==='hari')x.value=Math.min(31,x.value);tukar()};s<0?x.before(b):x.after(b)})});
+  b.onclick=function(){x.value=Math.max(i==='hari'?1:0,Math.round(((+x.value||0)+s*l)*100)/100);if(x.max)x.value=Math.min(+x.max,x.value);f()};s<0?x.before(b):x.after(b)})}
+M.slice(0,7).forEach(function(i){butang(i,tukar)});butang('orang',bilang);
 function v(i){return Math.max(0,parseFloat($(i).value)||0)}
 function rm(n){return 'RM'+n.toFixed(2)}
-function contoh(k){T[k].forEach(function(n,i){$(M[i]).value=n});$('kwsp').value=0;$('perkeso').value='0'}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+// KWSP ikut jadual: gaji dibundar ke julat RM20 (RM100 jika melebihi RM5,000), caruman dibundar ke ringgit.
+function kwsp(g){if(g<=10)return[0,0];var a=g<=5000?Math.ceil(g/20-1e-9)*20:Math.ceil(g/100-1e-9)*100;return[Math.ceil(a*(g<=5000?13:12)/100-1e-9),Math.ceil(a*11/100-1e-9)]}
+// PERKESO dan SIP ikut julat gaji, siling RM6,000: [PERKESO majikan, pekerja, SIP setiap pihak]
+function sosial(g){if(g<=0)return[0,0,0];var R=[[30,.4,.1,.05],[50,.7,.2,.1],[70,1.1,.3,.15],[100,1.5,.4,.2],[140,2.1,.6,.25],[200,2.95,.85,.35]];
+ for(var i=0;i<R.length;i++)if(g<=R[i][0])return R[i].slice(1);
+ var t=Math.min(6000,Math.ceil(g/100-1e-9)*100)-50;return[Math.round(t*.125)/10+t*.005,t*.005,t*.002]}
+function kos(d){return P.map(function(p){var g=Math.round(p[1]*d*100)/100,k=kwsp(g),c=sosial(g);return{n:p[0],h:p[1],g:g,km:k[0],kp:k[1],pm:c[0]+c[2],pp:c[1]+c[2]}})}
+function senarai(){$('orang').value=P.length;$('mc').hidden=!P.length;
+ $('upahp').innerHTML=P.map(function(p,i){return '<div class="m"><label for="p'+i+'">Upah '+esc(p[0])+' sehari (RM)</label><small id="j'+i+'"></small><div class="ubah"><input id="p'+i+'" type="number" inputmode="decimal" min="0" step="any" data-l="5" value="'+p[1]+'"></div></div>'}).join('');
+ P.forEach(function(p,i){var f=function(){p[1]=v('p'+i);tukar()};butang('p'+i,f);$('p'+i).addEventListener('input',f)})}
+function bilang(){var n=Math.min(10,Math.floor(v('orang')));while(P.length>n)P.pop();while(P.length<n)P.push(['pekerja '+(P.length+1),P.length?P[P.length-1][1]:70]);senarai();tukar()}
+function contoh(k){P=(W[k]||[]).map(function(p){return p.slice()});$('carump').value='1';senarai();T[k].forEach(function(n,i){$(M[i]).value=n});$('kwsp').value=0;$('perkeso').value='0'}
 function kira(){
  var j=v('jualan'),h=v('harga'),b=v('bahan'),t=v('tetap'),d=Math.min(31,Math.max(1,v('hari'))),mahu=v('gaji')/d,car=(v('kwsp')+v('perkeso'))/d;
- var modal=b+t,lebih=j-modal,c=Math.min(car,Math.max(0,lebih)),u=Math.min(mahu,Math.max(0,lebih-c)),s=Math.max(0,lebih-c-u),e=.005,st=$('status'),ps=$('pesan');
+ var X=kos(d),ya=$('carump').value==='1',gp=0,mj=0;X.forEach(function(x,i){gp+=x.h;mj+=x.km+x.pm;$('j'+i).textContent=x.h?'Gaji minimum RM8.72 sejam. Upah ini cukup untuk paling lama '+Math.floor(x.h/8.72*10+1e-6)/10+' jam.':''});
+ var kp=gp+(ya?mj/d:0),modal=b+t,untung=j-modal,w=Math.min(kp,Math.max(0,untung)),lebih=untung-w,c=Math.min(car,Math.max(0,lebih)),u=Math.min(mahu,Math.max(0,lebih-c)),s=Math.max(0,lebih-c-u),e=.005,st=$('status'),ps=$('pesan');
  if(!j){st.className='status kuning';st.textContent='Isi jualan sehari dahulu';ps.textContent=''}
- else if(lebih<-e){st.className='status merah';st.textContent='Rugi '+rm(-lebih)+' sehari';ps.textContent='Jualan belum cukup untuk modal esok. Jangan ambil upah lagi. Semak harga dan kos.'}
+ else if(untung<-e){st.className='status merah';st.textContent='Rugi '+rm(-untung)+' sehari';ps.textContent='Jualan belum cukup untuk modal esok. Jangan ambil upah lagi. Semak harga dan kos.'}
+ else if(w<kp-e){st.className='status merah';st.textContent='Tak cukup bayar pekerja, kurang '+rm(kp-w);ps.textContent='Upah pekerja perlu dibayar walaupun jualan kurang. Tambah jualan, kurangkan jam kerja atau kurangkan pekerja.'}
  else if(u<mahu-e||c<car-e){st.className='status kuning';st.textContent='Upah kurang '+rm(mahu+car-u-c)+' sehari';ps.textContent='Dengan jualan ini, upah yang mampu diambil ialah kira-kira RM'+Math.floor(u*d+e)+' sebulan.'}
  else{st.className='status';st.textContent='Upah penuh, ada simpanan '+rm(s);ps.textContent='Simpan baki itu dalam akaun bisnes. Jangan campur dengan duit rumah.'}
  // jika jualan tak cukup modal, tunjuk hanya duit yang ada
- var m0=Math.min(modal,j),P=[m0,u,c,s];P.forEach(function(n,i){$('b'+(i+1)).style.flex=n+' 0 0';$('o'+(i+1)).textContent=rm(n)});
+ var m0=Math.min(modal,j),B=[m0,u,c,s];B.forEach(function(n,i){$('b'+(i+1)).style.flex=n+' 0 0';$('o'+(i+1)).textContent=rm(n)});
+ $('b5').style.flex=w+' 0 0';$('o5').textContent=rm(w);$('r5').hidden=!P.length;$('n5').textContent=ya?'Upah '+rm(gp)+' + caruman majikan '+rm(mj/d):'Upah sahaja, caruman belum dikira';slip(X,d,ya);
  $('r3').style.display=car>0?'':'none';
  var mg=j>0?1-b/j:0; // bahagian setiap ringgit jualan yang tinggal selepas bahan
- if(mg>0){var m=(t+mahu+car)/mg;$('min').textContent=rm(m);$('unit').textContent=h>0?'Kira-kira '+Math.ceil(Math.round(m/h*1e6)/1e6)+' pesanan sehari':''}
+ if(mg>0){var m=(t+kp+mahu+car)/mg;$('min').textContent=rm(m);$('unit').textContent=h>0?'Kira-kira '+Math.ceil(Math.round(m/h*1e6)/1e6)+' pesanan sehari':''}
  else{$('min').textContent=j?'Tak dapat dikira':'–';$('unit').textContent=j?'Kos bahan sama atau lebih tinggi daripada jualan. Naikkan harga dahulu.':''}
- try{localStorage.setItem(K,JSON.stringify([$('jenis').value].concat(M.map(function(i){return $(i).value}))))}catch(x){}
+ try{localStorage.setItem(KP,JSON.stringify([$('carump').value,P]));localStorage.setItem(K,JSON.stringify([$('jenis').value].concat(M.map(function(i){return $(i).value}))))}catch(x){}
 }
+function slip(X,d,ya){var L=function(a,n,c){return '<div'+(c?' class="jum"':'')+'><dt>'+a+'</dt><dd>'+rm(n)+'</dd></div>'},s=$('slip'),A=0,B=0;s.hidden=!X.length;
+ s.innerHTML='<h3>Sebulan untuk pekerja</h3><p>'+d+' hari berniaga.'+(ya?'':' Caruman di bawah belum ditolak daripada duit anda.')+'</p>'+X.map(function(x){A+=x.km+x.kp;B+=x.pm+x.pp;return '<h4>'+esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))+'</h4><dl>'+L('Gaji: '+rm(x.h)+' × '+d+' hari',x.g)+L('Tolak bahagian pekerja',x.kp+x.pp)+L('Pekerja terima',x.g-x.kp-x.pp)+L('Majikan tambah KWSP',x.km)+L('Majikan tambah PERKESO dan SIP',x.pm)+L('Kos sebenar kepada bisnes',x.g+x.km+x.pm,1)+'</dl>'}).join('')+'<h4>Bayar sebelum atau pada 15 haribulan</h4><dl>'+L('Kepada KWSP',A)+L('Kepada PERKESO, termasuk SIP',B)+'</dl>'}
 function tukar(){$('jenis').value='sendiri';kira()}
 $('jenis').onchange=function(){if(T[this.value])contoh(this.value);kira()};
 M.forEach(function(i){$(i).addEventListener('input',tukar)});
-var s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(x){}
-if(Array.isArray(s)&&s.length===9){$('jenis').value=s[0];M.forEach(function(i,n){$(i).value=s[n+1]});$('carum').open=+s[7]>0||+s[8]>0}else contoh('nasi');
+$('orang').addEventListener('change',bilang);$('carump').addEventListener('change',tukar);
+var s=null,sp=null;try{sp=JSON.parse(localStorage.getItem(KP))}catch(x){}try{s=JSON.parse(localStorage.getItem(K))}catch(x){}
+if(Array.isArray(s)&&s.length===9){if(Array.isArray(sp)&&Array.isArray(sp[1])){P=sp[1].slice(0,10).map(function(p){return[String(p[0]),Math.max(0,+p[1]||0)]});$('carump').value=sp[0]==='0'?'0':'1'}senarai();$('jenis').value=s[0];M.forEach(function(i,n){$(i).value=s[n+1]});$('carum').open=+s[7]>0||+s[8]>0}else contoh('nasi');
 kira();
 })();
 </script>
