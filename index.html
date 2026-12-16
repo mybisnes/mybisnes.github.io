@@ -96,7 +96,7 @@ footer{background:var(--ink);color:#fff;padding:34px 0;font-size:17px}footer p+p
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<style>@media(max-width:480px){.resit .akhir b{font-size:32px}}.jalan{display:block;font-size:15px;font-weight:400;line-height:1.45;color:var(--ink);margin-top:2px}.bantu{border:2px solid var(--garis);border-radius:12px;background:#fff;padding:0 14px;margin:12px 0 18px}.bantu summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:48px}.bantu p{margin:0 0 12px}.bantu label{margin-bottom:12px}.bantu button{font:inherit;border:0;cursor:pointer;margin:0 0 14px}.bantu button:disabled{opacity:.45;cursor:default}</style>
+<style>@media(max-width:480px){.resit .akhir b{font-size:32px}}.pilih{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.pilih[hidden],.medan label[hidden],.resit div[hidden]{display:none}.pilih button{font:inherit;font-weight:700;color:var(--ungu);background:#fff;border:2px solid var(--ungu);border-radius:12px;padding:10px 18px;min-height:52px;cursor:pointer}.pilih [aria-pressed=true]{background:var(--ungu);color:#fff}.pilih.kecil button{border-color:var(--garis);font-size:16px;min-height:46px;padding:8px 13px}.pilih.kecil [aria-pressed=true]{background:var(--kuning);color:var(--ink);border-color:var(--kuning)}#rj{border:0;border-top:1px dashed #a99bc6}.jalan{display:block;font-size:15px;font-weight:400;line-height:1.45;color:var(--ink);margin-top:2px}.bantu{border:2px solid var(--garis);border-radius:12px;background:#fff;padding:0 14px;margin:12px 0 18px}.bantu summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:48px}.bantu p{margin:0 0 12px}.bantu label{margin-bottom:12px}.bantu button{font:inherit;border:0;cursor:pointer;margin:0 0 14px}.bantu button:disabled{opacity:.45;cursor:default}</style>
 </head>
 <body>
 <header class="hero"><div class="w">
@@ -133,23 +133,27 @@ footer{background:var(--ink);color:#fff;padding:34px 0;font-size:17px}footer p+p
 </div></section>
 
 <section id="untung" class="kabut"><div class="w"><h2>Kira untung sebenar</h2>
- <p class="lede">Angka contoh: Kak Yah jual 40 bungkus nasi lemak sehari. Tukar kepada angka anda.</p>
+ <div class="pilih" role="group" aria-label="Jenis bisnes"><button type="button" data-m="barang" aria-pressed="true">Jual barang</button><button type="button" data-m="servis" aria-pressed="false">Buat servis</button></div>
+ <div class="pilih kecil" id="cth" role="group" aria-label="Contoh servis" hidden><button type="button" data-c="gunting">Gunting rambut</button><button type="button" data-c="jahit">Jahit baju kurung</button><button type="button" data-c="seluar">Potong kaki seluar</button></div>
+ <p class="lede" id="ld">Angka contoh: Kak Yah jual 40 bungkus nasi lemak sehari. Tukar kepada angka anda.</p>
  <div class="dua"><div class="medan">
- <label>Harga jual satu (RM)<input id="h" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
- <label>Kos satu (RM)<small>Bahan, gas dan bungkusan</small><input id="k" type="number" inputmode="decimal" min="0" step="any" value="3.3"></label>
+ <label><span id="th">Harga jual satu (RM)</span><input id="h" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+ <label>Kos satu (RM)<small id="tk">Bahan, gas dan bungkusan</small><input id="k" type="number" inputmode="decimal" min="0" step="any" value="3.3"></label>
  <details class="bantu"><summary>Tak tahu kos satu? Kira di sini</summary>
- <p>Campur semua duit yang keluar untuk sekali buat: bahan, gas, plastik, sudu. Kemudian bahagi dengan berapa yang siap.</p>
- <label>Jumlah modal sekali buat (RM)<input id="bm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Contoh: 132"></label>
- <label>Dapat berapa bungkus atau unit?<input id="bu" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 40"></label>
+ <p id="tb">Campur semua duit yang keluar untuk sekali buat: bahan, gas, plastik, sudu. Kemudian bahagi dengan berapa yang siap.</p>
+ <label><span id="tbm">Jumlah modal sekali buat (RM)</span><input id="bm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Contoh: 132"></label>
+ <label><span id="tbu">Dapat berapa bungkus atau unit?</span><input id="bu" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 40"></label>
  <p id="bj" aria-live="polite"></p><button type="button" class="butang" id="bg" disabled>Guna kos ini</button></details>
- <label>Berapa terjual sehari?<input id="q" type="number" inputmode="numeric" min="0" step="1" value="40"></label>
- <label>Kos tetap sehari (RM)<small>Sewa tapak, minyak motor</small><input id="t" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
+ <label><span id="tq">Berapa terjual sehari?</span><input id="q" type="number" inputmode="numeric" min="0" step="1" value="40"></label>
+ <label id="lm" hidden>Berapa minit untuk siapkan satu?<input id="mn" type="number" inputmode="numeric" min="1" step="1" value="30"></label>
+ <label>Kos tetap sehari (RM)<small id="tt">Sewa tapak, minyak motor</small><input id="t" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
  </div><div class="resit" style="background:#fff" aria-live="polite">
  <div><span><span id="l1">Untung satu jualan</span><small class="jalan" id="j1"></small></span><b id="u1"></b></div>
  <div><span><span id="l2">Untung semua jualan</span><small class="jalan" id="j2"></small></span><b id="u2"></b></div>
  <div><span>Tolak kos tetap<small class="jalan" id="j3"></small></span><b id="u3"></b></div>
  <div class="akhir" id="ua"><span><span id="ul">Untung sehari</span><small class="jalan" id="j4"></small></span><b id="u4"></b></div>
- <p id="pulang"></p><p>Upah anda sendiri belum ditolak lagi. Cukup atau tidak?</p>
+ <div id="rj" hidden><span>Untung satu jam kerja<small class="jalan" id="j5"></small></span><b id="u5"></b></div>
+ <p id="masa" hidden></p><p id="pulang"></p><p>Upah anda sendiri belum ditolak lagi. Cukup atau tidak?</p>
  <a class="butang" href="gaji/">Kira gaji sendiri</a></div></div>
 </div></section>
 
@@ -219,11 +223,25 @@ function papan(){var v=$('nama').value.trim(),p=$('papan');p.textContent=v||'Nam
  $('amaran').textContent=k?'Perkataan "'+k+'" mungkin dikawal. Tanya SSM dahulu atau cuba nama lain.':'';S.set('papan',v)}
 $('nama').value=S.get('papan')||'';$('nama').addEventListener('input',papan);papan();
 function rm(n){return (n<0?'– ':'')+'RM'+Math.abs(n).toFixed(2)}
+var mod='barang',simpan={},AYAT={
+ barang:{th:'Harga jual satu (RM)',tk:'Bahan, gas dan bungkusan',tq:'Berapa terjual sehari?',tt:'Sewa tapak, minyak motor',tb:'Campur semua duit yang keluar untuk sekali buat: bahan, gas, plastik, sudu. Kemudian bahagi dengan berapa yang siap.',tbm:'Jumlah modal sekali buat (RM)',tbu:'Dapat berapa bungkus atau unit?',ld:'Angka contoh: Kak Yah jual 40 bungkus nasi lemak sehari. Tukar kepada angka anda.'},
+ servis:{th:'Upah satu kerja (RM)',tk:'Barang yang habis diguna untuk satu pelanggan',tq:'Berapa kerja siap sehari?',tt:'Sewa kedai, elektrik, servis mesin. Sewa sebulan bahagi dengan hari berniaga.',tb:'Campur harga barang yang habis diguna, contohnya syampu, pisau cukur atau benang. Kemudian bahagi dengan berapa pelanggan yang boleh guna.',tbm:'Jumlah harga barang (RM)',tbu:'Cukup untuk berapa pelanggan?'}},
+CTH={gunting:['Angka contoh: kedai gunting siapkan 12 kepala sehari. Tukar kepada angka anda.',15,1.5,12,50,30],jahit:['Angka contoh: tukang jahit siapkan 2 helai baju kurung sehari. Kain dibawa pelanggan. Tukar kepada angka anda.',80,8,2,25,240],seluar:['Angka contoh: potong kaki 10 helai seluar sehari. Tukar kepada angka anda.',10,0.5,10,25,20]},MD=['h','k','q','t','mn'];
+function tekan(sel,f){document.querySelectorAll(sel).forEach(function(b){b.setAttribute('aria-pressed',f(b)?'true':'false')})}
+function contoh(c){MD.forEach(function(i,n){$(i).value=CTH[c][n+1]});AYAT.servis.ld=$('ld').textContent=CTH[c][0];tekan('[data-c]',function(b){return b.dataset.c===c});kira()}
+function tukar(m){if(m===mod)return;simpan[mod]=MD.map(function(i){return $(i).value});mod=m;$('cth').hidden=$('lm').hidden=m!=='servis';$('bm').value=$('bu').value='';bahagi();
+ $('bm').placeholder=m==='servis'?'Contoh: 60':'Contoh: 132';tekan('[data-m]',function(b){return b.dataset.m===m});
+ if(simpan[m])MD.forEach(function(i,n){$(i).value=simpan[m][n]});else contoh('gunting');
+ for(var i in AYAT[m])$(i).textContent=AYAT[m][i];kira()}
+document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){tukar(b.dataset.m)})});
+document.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){contoh(b.dataset.c)})});
 function kira(){var h=+$('h').value||0,k=+$('k').value||0,q=+$('q').value||0,t=+$('t').value||0,u=Math.round((h-k)*100)/100,a=u*q-t;
  $('u1').textContent=rm(u);$('u2').textContent=rm(u*q);$('u3').textContent=rm(t);$('u4').textContent=rm(a);$('ua').className='akhir'+(a<0?' rugi':'');$('ul').textContent=a<0?'Rugi sehari':'Untung sehari';
- $('l1').textContent=(u<0?'Rugi':'Untung')+' satu jualan';$('l2').textContent=(u<0?'Rugi':'Untung')+' semua jualan';$('j1').textContent='Harga jual '+rm(h)+' − kos '+rm(k);$('j2').textContent=rm(u)+' × '+q+' terjual';$('j3').textContent='Kena bayar walaupun tiada jualan';$('j4').textContent=rm(u*q)+' − '+rm(t)+' kos tetap';
- $('pulang').textContent=u>0?(t>0?'Perlu jual '+Math.ceil(Math.round(t/u*1e6)/1e6)+' untuk tutup kos tetap. Selepas itu baru untung.':''):'Harga jual belum menutup kos. Naikkan harga atau kurangkan kos.'}
-['h','k','q','t'].forEach(function(i){$(i).addEventListener('input',kira)});kira();
+ var sv=mod==='servis',mn=+$('mn').value||0;$('l1').textContent=(u<0?'Rugi':'Untung')+(sv?' satu kerja':' satu jualan');$('l2').textContent=(u<0?'Rugi':'Untung')+(sv?' semua kerja':' semua jualan');$('j1').textContent=(sv?'Upah ':'Harga jual ')+rm(h)+' − kos '+rm(k);$('j2').textContent=rm(u)+' × '+q+(sv?' siap':' terjual');$('j3').textContent=sv?'Kena bayar walaupun tiada pelanggan':'Kena bayar walaupun tiada jualan';$('j4').textContent=rm(u*q)+' − '+rm(t)+' kos tetap';
+ $('rj').hidden=!(sv&&mn>0&&u>0);$('masa').hidden=!(sv&&mn>0&&q>0);$('u5').textContent=rm(mn?u/mn*60:0);$('j5').textContent=rm(u)+' ÷ '+mn+' minit × 60 minit. Kos tetap belum ditolak.';
+ var jm=Math.round(q*mn/6)/10;$('masa').textContent=q+' kerja × '+mn+' minit = '+jm+' jam sehari.'+(jm>10?' Larat ke? Cuba kurangkan kerja atau naikkan upah.':'');
+ $('pulang').textContent=u>0?(t>0?(sv?'Perlu siapkan ':'Perlu jual ')+Math.ceil(Math.round(t/u*1e6)/1e6)+' untuk tutup kos tetap. Selepas itu baru untung.':''):(sv?'Upah belum menutup kos. Naikkan upah atau kurangkan kos.':'Harga jual belum menutup kos. Naikkan harga atau kurangkan kos.')}
+['h','k','q','t','mn'].forEach(function(i){$(i).addEventListener('input',kira)});kira();
 var kos=0;function bahagi(){var m=+$('bm').value||0,n=+$('bu').value||0;kos=m>0&&n>0?Math.ceil(Math.round(m/n*1e6)/1e4)/100:0;$('bg').disabled=!kos;$('bj').textContent=kos?rm(m)+' ÷ '+n+' = '+rm(kos)+' kos untuk satu'+(Math.abs(kos*n-m)>.001?' (dibundarkan ke atas)':''):''}
 ['bm','bu'].forEach(function(i){$(i).addEventListener('input',bahagi)});bahagi();
 $('bg').addEventListener('click',function(){$('k').value=kos.toFixed(2);kira();$('k').focus()});
