@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mybisnes: mula kecil, mula betul</title>
+<meta name="description" content="Panduan mudah untuk mula dan kukuhkan bisnes kecil: kira untung, daftar SSM, BMC dan pelan 30 hari.">
+<meta name="theme-color" content="#3B1F6B">
+<meta property="og:title" content="mybisnes: mula kecil, mula betul">
+<meta property="og:description" content="Kira untung, uji nama bisnes dan semak persediaan daftar SSM.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233B1F6B'/%3E%3Cpath d='M5 9h22v6a3.7 3.7 0 0 1-7.300 0 3.700 3.700 0 0 1-7.400 0A3.700 3.700 0 0 1 5 15z' fill='%23FFC42E'/%3E%3Crect x='8' y='20' width='16' height='6' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#241B3A;--ungu:#3B1F6B;--kuning:#FFC42E;--jambu:#D81E63;--teal:#007F79;--biru:#2463D6;--hijau:#2A8540;--kabut:#F3EFFA;--garis:#D9D0EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 Calibri,Carlito,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--biru)}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:6px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8.5vw,68px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(29px,5vw,42px);font-weight:800;color:var(--ungu);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0}
+.lede{margin-top:10px;max-width:60ch}
+section{padding:56px 0;scroll-margin-top:60px}
+.kabut{background:var(--kabut)}
+/* hero */
+.hero{background:var(--ungu);color:#fff;padding:36px 0 0;overflow:hidden}
+.hero .w{display:grid;gap:20px}
+.hero p{font-size:21px;margin-top:14px;max-width:34ch}
+.hero label{display:block;margin-top:26px;font-weight:700}
+.hero svg{display:block;width:100%;max-width:520px;margin:0 auto -4px}
+input{font:inherit;color:var(--ink);width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--garis);border-radius:12px;background:#fff}
+.hero input{margin-top:6px;font-size:21px;font-weight:700;border-color:var(--kuning)}
+.hero :focus-visible{outline-color:var(--kuning)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--kuning)}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);font-weight:700;text-decoration:none;padding:13px 12px;min-height:48px}
+nav a:hover{text-decoration:underline}
+/* untung */
+.dua{display:grid;gap:24px;margin-top:26px}
+.medan{display:grid;gap:14px}
+.medan label{font-weight:700;display:block}
+.medan small{display:block;font-weight:400;font-size:16px}
+.resit{background:var(--kabut);border-radius:16px;padding:22px;align-self:start;font-variant-numeric:tabular-nums}
+.resit div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #a99bc6}
+.resit b{white-space:nowrap}
+.resit .akhir{border:0;font-size:24px;font-weight:800;align-items:baseline}
+.resit .akhir b{font-size:40px;color:var(--hijau)}
+.resit .akhir.rugi b{color:var(--jambu)}
+.resit p{margin-top:8px}
+/* senarai semak */
+.semak{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.semak label{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--garis);border-radius:14px;padding:13px 16px;cursor:pointer}
+.semak input{flex:none;width:28px;min-height:28px;height:28px;margin:1px 0 0;accent-color:var(--hijau)}
+.semak label:has(:checked){border-color:var(--hijau);background:#EDF7EF}
+.semak b{display:block;font-size:20px;line-height:1.3}
+.kira{margin-top:16px;font-weight:700;font-size:20px}
+.amaran{margin-top:14px;padding:12px 16px;border-radius:12px;background:#FFF1CC;font-weight:700}
+.amaran:empty{display:none}
+/* jadual */
+table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--garis)}
+thead th{color:#fff;background:var(--ungu)}
+thead th:nth-child(2){background:var(--jambu)}thead th:nth-child(3){background:var(--hijau)}
+.yuran{display:grid;gap:12px;margin:24px 0 0}
+.yuran div{display:flex;gap:18px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px}
+.yuran b{font-size:34px;line-height:1;color:var(--biru);min-width:104px}
+.yuran .percuma{background:var(--kuning)}.yuran .percuma b{color:var(--ungu)}
+ol.langkah{margin:22px 0 0;padding-left:26px;display:grid;gap:8px}
+ol.langkah li::marker{font-weight:800;color:var(--jambu)}
+.bmc li{padding-left:6px}
+/* pelan */
+.pelan{display:grid;gap:0;margin:24px 0 0;border-left:5px solid var(--teal)}
+.pelan div{padding:4px 0 20px 20px}.pelan div:last-child{padding-bottom:0}
+.pelan dt{font-weight:800;font-size:21px;color:var(--teal)}.pelan dd{margin:2px 0 0}
+/* bantuan */
+.bantu{list-style:none;margin:24px 0 0;padding:0}
+.bantu li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--garis)}
+.bantu b{font-size:20px}
+.bantu a{display:inline-block;padding:6px 18px 6px 0}
+.butang{display:inline-block;margin-top:18px;background:var(--ungu);color:#fff;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:12px}
+.butang:hover{background:var(--ink)}
+footer{background:var(--ink);color:#fff;padding:34px 0;font-size:17px}footer p+p{margin-top:10px}
+.skrol{overflow-x:auto}
+@media(max-width:560px){th,td{padding:10px 8px;font-size:17px}}
+@media(min-width:800px){
+ .hero .w{grid-template-columns:1.05fr 1fr;align-items:end}.hero .teks{padding:24px 0 64px}
+ .dua{grid-template-columns:1fr 1fr;gap:44px}
+ .yuran{grid-template-columns:repeat(3,1fr)}.yuran div{flex-direction:column;align-items:flex-start;gap:8px}
+ .semak.lebar{grid-template-columns:1fr 1fr}
+ .bmc{columns:2;column-gap:50px;display:block!important}.bmc li{break-inside:avoid;margin-bottom:12px}
+ .bantu li{grid-template-columns:230px 1fr auto;align-items:center;gap:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <div class="teks"><h1>Mula kecil, mula betul</h1>
+ <p>Uji nama, kira untung dan semak persediaan sebelum daftar bisnes.</p>
+ <label for="nama">Apa nama bisnes anda?</label>
+ <input id="nama" maxlength="40" autocomplete="off" placeholder="Nasi Lemak Kak Yah"></div>
+ <svg viewBox="0 0 600 470" role="img" aria-label="Gerai dengan papan nama bisnes anda"><g transform="translate(30 20)">
+  <rect x="32.4" y="88.56" width="18.900000000000002" height="354.24" fill="#5B4636"/><rect x="488.7" y="88.56" width="18.900000000000002" height="354.24" fill="#5B4636"/>
+  <rect x="51.3" y="110.69999999999999" width="437.40000000000003" height="221.39999999999998" fill="#FFF4DC"/>
+  <g transform="translate(270 190) scale(1.65)">
+  <path d="M-34 95 q0 -48 34 -48 q34 0 34 48 z" fill="#D81E63"/>
+  <path d="M-27 8 q0 -34 27 -34 q27 0 27 34 q2 30 12 48 q-39 22 -78 0 q10 -18 12 -48z" fill="#007F79"/><ellipse cx="0" cy="8" rx="17" ry="20" fill="#E8B48A"/>
+  <circle cx="-7" cy="8" r="2.4" fill="#241B3A"/><circle cx="7" cy="8" r="2.4" fill="#241B3A"/>
+  <path d="M-7 16 q7 7 14 0" stroke="#241B3A" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+  <rect x="10.8" y="283.392" width="518.4" height="159.408" rx="8" fill="#FFC42E"/>
+  <rect x="10.8" y="283.392" width="518.4" height="30.996" rx="6" fill="#241B3A" opacity=".25"/>
+  <g transform="translate(108 265.67999999999995)"><path d="M-16 0 h32 q-2 18 -16 18 q-14 0 -16 -18z" fill="#D81E63"/><ellipse cx="0" cy="0" rx="16" ry="6" fill="#fff"/></g><g transform="translate(216 265.67999999999995)"><path d="M-16 0 h32 q-2 18 -16 18 q-14 0 -16 -18z" fill="#2A8540"/><ellipse cx="0" cy="0" rx="16" ry="6" fill="#fff"/></g><g transform="translate(324.00000000000006 265.67999999999995)"><path d="M-16 0 h32 q-2 18 -16 18 q-14 0 -16 -18z" fill="#2463D6"/><ellipse cx="0" cy="0" rx="16" ry="6" fill="#fff"/></g><g transform="translate(432 265.67999999999995)"><path d="M-16 0 h32 q-2 18 -16 18 q-14 0 -16 -18z" fill="#F26B1D"/><ellipse cx="0" cy="0" rx="16" ry="6" fill="#fff"/></g>
+  <path d="M-16.2 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFC42E"/><path d="M55.349999999999994 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFFFFF"/><path d="M126.89999999999999 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFC42E"/><path d="M198.45 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFFFFF"/><path d="M270 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFC42E"/><path d="M341.55 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFFFFF"/><path d="M413.09999999999997 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFC42E"/><path d="M484.65 0 h71.55 v105.92099999999999 a35.775 35.775 0 0 1 -71.55 0 z" fill="#FFFFFF"/></g><rect x="95" y="352" width="410" height="76" rx="10" fill="#fff"/><text id="papan" x="300" y="401" text-anchor="middle" font-size="32" font-weight="800" fill="#3B1F6B">Nama bisnes anda</text></svg>
+</div></header>
+<nav aria-label="Bahagian"><div class="w"><a href="#uji">Nama</a><a href="#untung">Untung</a><a href="#ssm">SSM</a><a href="#rekod">Rekod</a><a href="#bmc">BMC</a><a href="#pelan">30 hari</a><a href="#bantuan">Bantuan</a></div></nav>
+<main>
+<section id="uji"><div class="w"><h2>Uji nama itu dengan rakan</h2>
+ <p class="lede">Tandakan yang lulus. Lulus 4 daripada 5 sudah cukup baik.</p>
+ <p class="amaran" id="amaran" role="status"></p>
+ <ul class="semak lebar" data-simpan="nama">
+ <li><label><input type="checkbox"><span><b>Senang disebut</b>Rakan dengar sekali, terus boleh ulang.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Senang dieja</b>Rakan boleh taip di WhatsApp tanpa silap.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Jelas apa yang dijual</b>Orang faham tanpa perlu bertanya.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Mudah diingat</b>Tanya semula selepas 10 minit.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Belum ada orang guna</b>Cari di Facebook, TikTok dan e-Semak SSM.</span></label></li>
+ </ul><p class="kira" role="status"></p>
+ <p class="lede">Keputusan akhir dibuat oleh SSM. Jangan cetak banner sebelum nama diluluskan.</p>
+</div></section>
+
+<section id="untung" class="kabut"><div class="w"><h2>Kira untung sebenar</h2>
+ <p class="lede">Angka contoh: Kak Yah jual 40 bungkus nasi lemak sehari. Tukar kepada angka anda.</p>
+ <div class="dua"><div class="medan">
+ <label>Harga jual satu (RM)<input id="h" type="number" inputmode="decimal" min="0" step="0.1" value="5"></label>
+ <label>Kos satu (RM)<small>Bahan, gas dan bungkusan</small><input id="k" type="number" inputmode="decimal" min="0" step="0.1" value="3.3"></label>
+ <label>Berapa terjual sehari?<input id="q" type="number" inputmode="numeric" min="0" step="1" value="40"></label>
+ <label>Kos tetap sehari (RM)<small>Sewa tapak, minyak motor</small><input id="t" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
+ </div><div class="resit" style="background:#fff" aria-live="polite">
+ <div><span>Untung satu jualan</span><b id="u1"></b></div>
+ <div><span>Untung semua jualan</span><b id="u2"></b></div>
+ <div><span>Tolak kos tetap</span><b id="u3"></b></div>
+ <div class="akhir" id="ua"><span>Untung sehari</span><b id="u4"></b></div>
+ <p id="pulang"></p><p>Upah anda sendiri belum ditolak lagi. Cukup atau tidak?</p>
+ </div></div>
+</div></section>
+
+<section id="ssm"><div class="w"><h2>Ada SSM lawan tiada SSM</h2>
+ <div class="skrol"><table><thead><tr><th>Perkara</th><th>Tiada SSM</th><th>Ada SSM</th></tr></thead><tbody>
+ <tr><th>Undang-undang</th><td>Satu kesalahan. Boleh didenda jika disabitkan</td><td>Sah, ada nombor pendaftaran</td></tr>
+ <tr><th>Duit bisnes</th><td>Senang bercampur dengan duit rumah</td><td>Boleh mohon akaun bank bisnes</td></tr>
+ <tr><th>Modal</th><td>Biasanya tersekat di dokumen</td><td>Boleh mohon, ikut syarat agensi</td></tr>
+ <tr><th>Pelanggan</th><td>Percaya kerana kenal sahaja</td><td>Boleh beri resit dan sebut harga rasmi</td></tr>
+ </tbody></table></div>
+ <div class="yuran" style="margin-top:28px">
+ <div style="background:var(--kabut)"><b>RM30</b><span>setahun, jika guna nama sendiri ikut MyKad</span></div>
+ <div style="background:var(--kabut)"><b>RM60</b><span>setahun, jika guna nama bisnes pilihan anda</span></div>
+ <div class="percuma"><b>RM0</b><span>2 tahun untuk B40 yang layak, 1 tahun untuk warga emas 60 ke atas. Selagi geran SSM masih ada.</span></div>
+ </div>
+ <p class="lede">Bukti B40 yang disenaraikan SSM termasuk STR, BKM dan mySalam. Daftar dalam tempoh 30 hari selepas mula berniaga.</p>
+ <h3 style="margin-top:36px">Siapkan 6 perkara sebelum daftar</h3>
+ <ul class="semak lebar" data-simpan="sedia">
+ <li><label><input type="checkbox"><span><b>MyKad atau MyPR</b>Umur 18 tahun ke atas.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Nama bisnes</b>Pilih satu, sediakan dua nama ganti.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Jenis jualan</b>Mesti kena dengan nama bisnes.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Alamat berniaga</b>Jika di rumah PPR, semak izin pengurusan dahulu.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Akaun EzBiz yang disahkan</b>Perlu telefon dan e-mel sendiri.</span></label></li>
+ <li><label><input type="checkbox"><span><b>Yuran atau bukti kelayakan</b>Kad atau FPX, atau bukti bantuan.</span></label></li>
+ </ul><p class="kira" role="status"></p>
+ <a class="butang" href="https://ezbiz.ssm.com.my/" target="_blank" rel="noopener">Buka EzBiz SSM</a>
+</div></section>
+
+<section id="rekod" class="kabut"><div class="w"><h2>Rekod tiga angka setiap malam</h2>
+ <p class="lede">Duit masuk, duit keluar, baki. Seminit sahaja.</p>
+ <ol class="langkah"><li>Mula dengan buku 555. Simpan semua resit dalam satu sampul.</li><li>Asingkan modal esok dahulu. Selepas itu baru ambil upah.</li><li>Cukup 30 hari, cuba app MyBijakNiaga daripada AKPK.</li></ol>
+</div></section>
+
+<section id="bmc"><div class="w"><h2>Lihat seluruh bisnes dengan 9 soalan</h2>
+ <p class="lede">Ini Business Model Canvas (BMC) dalam bahasa mudah. Jawab ikut nombor, guna pensel.</p>
+ <ol class="langkah bmc"><li><b>Pelanggan:</b> siapa paling perlukan produk saya?</li><li><b>Nilai unik:</b> kenapa beli dengan saya?</li><li><b>Saluran:</b> macam mana dia jumpa dan beli?</li><li><b>Hubungan:</b> apa buat dia datang lagi?</li><li><b>Hasil:</b> duit masuk dari mana?</li><li><b>Sumber:</b> apa yang mesti ada?</li><li><b>Aktiviti:</b> apa saya buat setiap hari?</li><li><b>Rakan:</b> siapa boleh tolong?</li><li><b>Kos:</b> duit keluar ke mana?</li></ol>
+</div></section>
+
+<section id="pelan" class="kabut"><div class="w"><h2>Pelan 30 hari</h2>
+ <p class="lede">Pilih tiga tindakan sahaja. Setiap satu mesti ada tarikh, nama orang dan bukti.</p>
+ <dl class="pelan"><div><dt>Minggu 1: Daftar dan asingkan duit</dt><dd>Mohon SSM. Mula rekod setiap malam.</dd></div><div><dt>Minggu 2: Kemaskan produk dan harga</dt><dd>Kira semula untung. Paparkan harga dengan jelas.</dd></div><div><dt>Minggu 3: Jual dengan aktif</dt><dd>Pilih dua saluran. Minta maklum balas pelanggan.</dd></div><div><dt>Minggu 4: Semak dan tambah baik</dt><dd>Tengok rekod. Teruskan yang laku, buang yang rugi.</dd></div></dl>
+</div></section>
+
+<section id="bantuan"><div class="w"><h2>Siapa boleh bantu?</h2>
+ <ul class="bantu">
+ <li><b>SSM</b><span>Daftar bisnes dan skim percuma</span><span><a href="tel:+60377214000">03-7721 4000</a><a href="https://www.ssm.com.my/" target="_blank" rel="noopener">Laman web</a></span></li>
+ <li><b>MPSPK, Sungai Petani</b><span>Lesen penjaja dan tapak niaga</span><span><a href="tel:+6044296753">04-429 6753</a></span></li>
+ <li><b>KKM (FoSIM)</b><span>Daftar premis makanan</span><span><a href="https://fosim.moh.gov.my/" target="_blank" rel="noopener">Laman web</a></span></li>
+ <li><b>HASiL</b><span>Lapor cukai pendapatan</span><span><a href="https://mytax.hasil.gov.my/" target="_blank" rel="noopener">MyTax</a></span></li>
+ <li><b>PERKESO</b><span>Perlindungan untuk yang bekerja sendiri</span><span><a href="tel:1300228000">1-300-22-8000</a><a href="https://www.perkeso.gov.my/" target="_blank" rel="noopener">Laman web</a></span></li>
+ <li><b>AKPK</b><span>Urus kewangan bisnes dan MyBijakNiaga</span><span><a href="https://www.akpk.org.my/sme-toolkit" target="_blank" rel="noopener">Laman web</a></span></li>
+ </ul>
+ <h3 style="margin-top:40px">Sedang ikuti latihan bersama kami?</h3>
+ <p>Buka app aktiviti apabila pengacara mula. App ini hanya digunakan pada hari latihan.</p>
+ <a class="butang" href="https://script.google.com/macros/s/AKfycbyHydIxkY26eLEr6Nxx1vyb-xYVzBtir8sldxPkr58lVWpWHml49Wk8bxzCcp1TPFF_/exec" target="_blank" rel="noopener">Buka Gerai Pintar</a>
+</div></section>
+</main>
+<footer><div class="w"><p><b>mybisnes</b> disediakan oleh Dr. Khairol Anuar Ishak.</p><p>Yuran dan syarat disemak pada 16 Disember 2026 dan boleh berubah. Sahkan dengan agensi sebelum memohon. Ini panduan umum, bukan laman rasmi kerajaan.</p><p>Tanda dan nama yang anda isi disimpan dalam telefon anda sahaja.</p></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},S={get:function(k){try{return localStorage.getItem('mybisnes:'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('mybisnes:'+k,v)}catch(e){}}};
+var kawal=['diraja','raja','koperasi','yayasan','bank','kolej','universiti','persatuan','malaysia','institut','amanah','syarikat','kebangsaan','insurans'];
+function papan(){var v=$('nama').value.trim(),p=$('papan');p.textContent=v||'Nama bisnes anda';p.setAttribute('font-size',Math.min(34,Math.floor(680/Math.max(p.textContent.length,1))));
+ var k=v.toLowerCase().split(/[^a-z]+/).filter(function(x){return kawal.indexOf(x)>-1})[0];
+ $('amaran').textContent=k?'Perkataan "'+k+'" mungkin dikawal. Tanya SSM dahulu atau cuba nama lain.':'';S.set('papan',v)}
+$('nama').value=S.get('papan')||'';$('nama').addEventListener('input',papan);papan();
+function rm(n){return (n<0?'– ':'')+'RM'+Math.abs(n).toFixed(2)}
+function kira(){var h=+$('h').value||0,k=+$('k').value||0,q=+$('q').value||0,t=+$('t').value||0,u=Math.round((h-k)*100)/100,a=u*q-t;
+ $('u1').textContent=rm(u);$('u2').textContent=rm(u*q);$('u3').textContent=rm(t);$('u4').textContent=rm(a);$('ua').className='akhir'+(a<0?' rugi':'');$('ua').firstElementChild.textContent=a<0?'Rugi sehari':'Untung sehari';
+ $('pulang').textContent=u>0?(t>0?'Perlu jual '+Math.ceil(Math.round(t/u*1e6)/1e6)+' untuk tutup kos tetap. Selepas itu baru untung.':''):'Harga jual belum menutup kos. Naikkan harga atau kurangkan kos.'}
+['h','k','q','t'].forEach(function(i){$(i).addEventListener('input',kira)});kira();
+document.querySelectorAll('.semak').forEach(function(u){var b=[].slice.call(u.querySelectorAll('input')),n=u.dataset.simpan,s=S.get(n)||'',o=u.nextElementSibling;
+ b.forEach(function(x,i){x.checked=s[i]==='1'});
+ function f(){var c=b.filter(function(x){return x.checked}).length;S.set(n,b.map(function(x){return x.checked?1:0}).join(''));
+  o.textContent=n==='nama'?c+' daripada 5 lulus.'+(c>3?' Nama ini boleh dicuba.':c?' Uji lagi atau cuba nama lain.':''):c+' daripada 6 sudah siap.'+(c===6?' Anda boleh mohon di EzBiz.':'')}
+ u.addEventListener('change',f);f()});
+})();
+</script>
+</body>
+</html>
