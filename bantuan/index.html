@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bantuan dan modal | mybisnes</title>
+<meta name="description" content="KWSP, PERKESO, zakat, TEKUN, Amanah Ikhtiar, BSN, MARA, KEDA, RISDA dan MADA: siapa layak, berapa dan cara mohon.">
+<meta name="theme-color" content="#3B1F6B">
+<style>
+:root{--ink:#241B3A;--ungu:#3B1F6B;--kuning:#FFC42E;--jambu:#D81E63;--biru:#2463D6;--hijau:#2A8540;--kabut:#F3EFFA;--garis:#D9D0EA}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.5 Calibri,Carlito,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px;border-radius:6px}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:29px;font-weight:800;color:var(--ungu);margin-top:44px}
+h3{font-size:21px;color:var(--ungu)}
+p{margin:8px 0}a{color:var(--biru)}
+header{background:var(--ungu);color:#fff;padding:18px 0 30px}
+header a{color:var(--kuning);font-weight:700;display:inline-block;padding:8px 0}
+header p{font-size:20px;max-width:44ch}
+.pilih{background:var(--kuning);padding:18px 0}
+.pilih b{display:block;margin-bottom:10px}
+.pilih div div{display:flex;flex-wrap:wrap;gap:8px}
+.pilih button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 15px;min-height:48px;cursor:pointer}
+.pilih [aria-pressed=true]{background:var(--ink);color:#fff}
+#kira{margin:14px 0 0;font-weight:700}
+details{border:2px solid var(--garis);border-radius:14px;padding:0 16px;margin-top:12px}
+summary{cursor:pointer;padding:14px 0;min-height:56px}
+summary b{font-size:21px;color:var(--ungu)}summary span{display:block;padding-left:20px}
+dl{margin:0 0 6px}dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:9px 0;border-top:1px dashed #a99bc6}
+dt{font-weight:700}dd{margin:0}
+.b{display:inline-block;background:var(--ungu);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px;margin:8px 8px 16px 0}
+.nota{background:var(--kabut);border-radius:12px;padding:12px 16px;margin:8px 0 14px}
+.kal{background:var(--kabut);border-radius:18px;padding:22px;margin-top:16px}
+.kal label{font-weight:700;display:block;margin-top:12px}
+input{font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--garis);border-radius:12px;min-height:54px;width:100%;padding:8px 12px}
+.tiga{display:grid;gap:0 14px}
+.has{background:#fff;border-radius:12px;padding:14px 16px;margin-top:16px}.has b{font-size:26px;color:var(--ungu);display:block;line-height:1.2}
+ol,ul{padding-left:24px;margin:10px 0}li{margin:6px 0}
+.awas{border:3px solid var(--jambu);border-radius:14px;padding:16px 18px;margin-top:16px}
+footer{background:var(--ink);color:#fff;padding:30px 0;margin-top:50px;font-size:17px}
+@media(min-width:640px){.tiga{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="../">Kembali ke mybisnes</a><h1>Bantuan dan modal</h1><p>Siapa layak, berapa boleh dapat dan di mana mohon. Tekan satu nama untuk baca.</p></div></header>
+<div class="pilih"><div class="w"><b>Pilih yang paling kena dengan anda</b><div id="tapis"></div><p id="kira" aria-live="polite"></p></div></div>
+<main class="w">
+<div id="senarai"></div>
+<h2>Mampu bayar balik atau tidak?</h2>
+<p>Pinjaman bukan hadiah. Kira dahulu sebelum tandatangan.</p>
+<div class="kal"><div class="tiga">
+<label>Jumlah pinjam (RM)<input id="pj" type="number" inputmode="decimal" min="0" step="any" value="5000"></label>
+<label>Caj setahun (%)<input id="pk" type="number" inputmode="decimal" min="0" step="any" value="4"></label>
+<label>Berapa tahun?<input id="pt" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></label>
+<label>Hari berniaga sebulan<input id="ph" type="number" inputmode="numeric" min="1" max="31" value="26"></label>
+<label>Untung sehari sekarang (RM)<input id="pu" type="number" inputmode="decimal" min="0" step="any" value="53"></label></div>
+<div class="has" aria-live="polite"><b id="r1"></b><p id="r2"></p><p id="r3"></p></div>
+<p>Anggaran untuk kadar tetap atas jumlah pinjaman. Yuran dan takaful belum dikira. Minta jadual bayaran sebenar daripada agensi.</p></div>
+<h2>Sediakan 6 perkara ini</h2>
+<ol><li>MyKad, dan MyKad pasangan jika ada.</li><li>Sijil SSM yang masih sah.</li><li>Lesen atau permit PBT.</li><li>Penyata bank 3 hingga 6 bulan.</li><li>Rekod jualan dan belanja. Guna <a href="../bukutunai/">Buku Tunai</a>.</li><li>Gambar gerai, produk dan sebut harga barang yang mahu dibeli.</li></ol>
+<p>Setiap agensi ada borang sendiri. Telefon dahulu sebelum pergi.</p>
+<div class="awas"><h3>Awas penipuan</h3><p>Jangan bayar orang tengah yang janji "pasti lulus". Jangan beri kata laluan bank atau nombor TAC. Mohon di pejabat atau laman rasmi sahaja.</p></div>
+</main>
+<footer><div class="w"><p>Maklumat disemak pada 17 Disember 2026 dan boleh berubah. Kelulusan terletak pada agensi. Sahkan dengan mereka sebelum memohon.</p><p>mybisnes bukan ejen mana-mana agensi dan tidak menerima bayaran daripada mereka.</p></div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},rm=function(n){return 'RM'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+var T=[['semua','Tunjuk semua'],['baru','Baru nak mula'],['penjaja','Penjaja atau gerai'],['jalan','Sudah berniaga 6 bulan'],['wanita','Wanita'],['asnaf','Pendapatan rendah'],['tani','Kebun, sawah, ternak']];
+// [nama, ringkas, tag, [[label, isi]], nota, [[teks pautan, url]]]
+var K=[
+['Lindungi diri dahulu','Simpanan hari tua dan perlindungan kemalangan kerja.',[
+ ['PERKESO LINDUNG Kendiri','Perlindungan jika cedera semasa berniaga','baru penjaja jalan wanita asnaf tani',[['Untuk siapa','Orang yang bekerja sendiri.'],['Bayar berapa','Setahun: RM157.20, RM232.80, RM442.80 atau RM592.80. Lebih tinggi pelan, lebih tinggi bayaran ganti.'],['Wajib atau tidak','<b>Penjaja wajib mencarum.</b> Pengangkutan penumpang serta penghantaran barang dan makanan juga wajib. 17 sektor lain belum wajib.'],['Subsidi 2026','Sektor belum wajib yang kali pertama mencarum bayar RM70 sahaja untuk setahun. Sektor penjaja tidak termasuk.'],['Dapat apa','Rawatan, bayaran semasa tidak boleh bekerja, hilang upaya dan bantuan kepada waris.']],'Tak pasti sektor anda? Tanya PERKESO dahulu: 1-300-22-8000.',[['Laman PERKESO','https://www.perkeso.gov.my/']]],
+ ['KWSP i-Saraan','Simpanan hari tua, kerajaan tambah 20%','baru penjaja jalan wanita asnaf tani',[['Untuk siapa','Warganegara bawah 60 tahun, ahli KWSP, bekerja sendiri tanpa pendapatan tetap.'],['Bayar berapa','Serendah RM1, ikut saluran bayaran. Tiada jumlah tetap.'],['Kerajaan tambah','20% daripada caruman, paling banyak RM500 setahun dan RM5,000 sepanjang hayat.'],['Di mana duitnya','Masuk akaun KWSP, bukan tunai. Caruman tidak boleh dipulangkan.'],['Cara mohon','Aplikasi KWSP i-Akaun, mesin SST atau pejabat KWSP. Bawa MyKad.']],'<label>Cuba: saya mahu simpan sebulan (RM)<input id="is" type="number" inputmode="decimal" min="0" step="any" value="100"></label><p id="ih" aria-live="polite"></p><p>Belanjawan 2027 mengumumkan had baharu RM600 setahun. Tunggu pengesahan KWSP.</p>',[['Laman i-Saraan','https://www.kwsp.gov.my/en/member/savings/i-saraan']]],
+ ['KWSP dan PERKESO untuk pekerja','Jika anda menggaji orang','jalan',[['KWSP','Majikan 13%, pekerja 11% bagi gaji hingga RM5,000.'],['PERKESO dan SIP','Majikan 1.95%, pekerja 0.7%.'],['Bila bayar','Sebelum atau pada 15 haribulan bulan berikutnya.']],'',[['Kira gaji pekerja','../gaji/']]]]],
+['Bantuan yang bukan pinjaman','Alat, latihan atau modal. Biasanya untuk kumpulan tertentu.',[
+ ['Zakat Kedah (LZNK)','Bantuan Perniagaan Jayadiri untuk asnaf','baru penjaja jalan wanita asnaf',[['Untuk siapa','Muslim di Kedah yang tergolong asnaf, terutama fakir dan miskin.'],['Dapat berapa','Ikut siasatan dan keputusan LZNK.'],['Bawa apa','SSM dan sijil kursus perniagaan, jika ada.'],['Cara mohon','Pejabat zakat daerah Kuala Muda, atau tanya amil kariah masjid.']],'Mohon zakat di negeri tempat anda tinggal.',[['Laman Zakat Kedah','https://www.zakatkedah.com.my/']]],
+ ['KEDA','Bantuan usahawan luar bandar Kedah','jalan tani',[['Untuk siapa','18 tahun ke atas, ada SSM, sudah beroperasi 12 bulan dalam wilayah KEDA.'],['Dapat apa','Latihan, tambah pengeluaran, pembungkusan, label dan pemasaran.'],['Keutamaan','Yang ada premis atau bengkel.'],['Cara mohon','Daftar dalam sistem permohonan KEDA.']],'Tanya dahulu sama ada alamat bisnes anda termasuk wilayah KEDA. Kawasan bandar mungkin tidak termasuk.',[['Mohon KEDA','https://spbk.keda.gov.my/']]],
+ ['RISDA','Untuk keluarga pekebun kecil getah','baru tani asnaf',[['Untuk siapa','Pekebun kecil berdaftar, suami, isteri atau anak. B40 diutamakan.'],['Dapat berapa','Aktiviti Ekonomi Tambahan: paling banyak RM20,000 satu keluarga.'],['Syarat lain','Sanggup hadir kursus yang ditetapkan RISDA.']],'Ibu atau bapa ada kebun getah? Tanya sama ada nama mereka dalam banci RISDA.',[['Laman RISDA','https://www.risda.gov.my/']]],
+ ['MADA','Usahawan tani di Kawasan Muda','jalan tani',[['Untuk siapa','18 tahun ke atas, projek dalam Kawasan Muda, sudah berniaga 6 bulan dan ada SSM.'],['Dapat apa','Bimbingan, tambah pengeluaran, promosi dan pensijilan.'],['Cara mohon','Isi Borang Pendaftaran Usahawan MADA.']],'',[['Laman MADA','https://www.mada.gov.my/']]]]],
+['Pinjaman kecil','Wajib dibayar balik. Mula dengan jumlah yang kecil.',[
+ ['Amanah Ikhtiar (AIM)','Skim PADURI MADANI untuk wanita','baru penjaja wanita asnaf',[['Untuk siapa','Wanita warganegara 18 tahun ke atas. Pendapatan isi rumah tidak melebihi RM5,880, atau RM1,470 seorang.'],['Berapa','RM3,000 hingga RM30,000 untuk bisnes, paling lama 3 tahun.'],['Kos','10% setahun.'],['Cara AIM','Tanpa cagaran. Anda masuk kumpulan lima orang dan hadir mesyuarat setiap minggu.']],'Lima orang dalam kumpulan saling bertanggungjawab. Pilih ahli yang anda percaya.',[['Laman AIM','https://www.aim.gov.my/'],['Telefon 03-3868 1987','tel:+60338681987']]],
+ ['TEKUN Nasional','Boleh mula dengan RM1,000','baru penjaja jalan wanita',[['Untuk siapa','Bumiputera 18 hingga 65 tahun dan bukan muflis. Masyarakat India: skim SPUMI.'],['Mohon dalam talian (SPOT)','RM1,000 hingga RM5,000 untuk usahawan informal. Hingga RM20,000 jika baru mula dan ada SSM, lesen atau permit. Caj 3% setahun, paling lama 5 tahun.'],['TEKUN Niaga','RM1,000 hingga RM100,000. Caj 4% setahun, paling lama 10 tahun.'],['Had','Biasanya satu pembiayaan untuk satu isi rumah.']],'',[['Laman TEKUN','https://www.tekun.gov.my/']]],
+ ['BSN Micro MADANI','Ada skim khas penjaja','penjaja jalan wanita',[['Untuk siapa','Bisnes mikro, kecil atau penjaja milik warganegara.'],['MADANI Penjaja','RM2,000 hingga RM20,000, 1 hingga 3 tahun.'],['Micro MADANI','RM2,000 hingga RM100,000, 1 hingga 7 tahun. Kadar tetap 3.5% hingga 4% setahun.'],['Cara mohon','Cawangan BSN.']],'Tanya kadar semasa MADANI Penjaja di cawangan.',[['MADANI Penjaja','https://bsn.com.my/page/MadaniPenjaja-i'],['Micro MADANI','https://www.bsn.com.my/page/Madani-i']]],
+ ['Agrobank','Agro Penjaja-i dan pembiayaan tani','penjaja jalan tani',[['Untuk siapa','Penjaja berdaftar dengan Gabungan Penjaja dan PBT. Usahawan tani ada skim lain.'],['Berapa','RM5,000 hingga RM100,000.'],['Cara mohon','Cawangan Agrobank.']],'',[['Laman Agrobank','https://www.agrobank.com.my/']]],
+ ['MARA (SPiM)','Untuk bisnes yang sudah ada premis','jalan',[['Untuk siapa','Bumiputera 18 hingga 60 tahun, berniaga sepenuh masa sekurang-kurangnya 6 bulan.'],['Berapa','Hingga RM250,000 untuk milikan tunggal atau perkongsian.'],['Kos','Caj 4% setahun, 1 hingga 10 tahun.'],['Perlu ada','SSM, premis, lesen PBT, modal sendiri 10%, dan penjamin atau cagaran.']],'Tidak termasuk pertanian dan ternakan.',[['Mohon MARA','https://myusahawan.mara.gov.my/'],['Telefon 03-2613 2000','tel:+60326132000']]]]],
+['Apabila bisnes membesar','Simpan untuk kemudian.',[
+ ['SME Corp','Nasihat dan program untuk PKS','jalan',[['Untuk siapa','Bisnes mikro, kecil dan sederhana.'],['Dapat apa','Khidmat nasihat, program pembangunan dan maklumat geran. Program dibuka ikut masa.']],'',[['Laman SME Corp','https://www.smecorp.gov.my/']]],
+ ['SME Bank','Pembiayaan lebih besar','jalan',[['Untuk siapa','PKS yang sudah kukuh.'],['Berapa','Ada program yang bermula pada RM100,000, jadi biasanya belum sesuai untuk gerai kecil.']],'',[['Laman SME Bank','https://www.smebank.com.my/']]],
+ ['AKPK','Nasihat hutang dan kewangan','baru penjaja jalan wanita asnaf tani',[['Bila perlu','Sebelum ambil pinjaman, atau apabila ansuran mula tertunggak.'],['Dapat apa','Nasihat kewangan dan bantuan menyusun hutang.']],'',[['Laman AKPK','https://www.akpk.org.my/']]]]]];
+$('senarai').innerHTML=K.map(function(g,i){return '<section id="g'+i+'"><h2>'+g[0]+'</h2><p>'+g[1]+'</p>'+g[2].map(function(a){return '<details data-t="'+a[2]+'"><summary><b>'+a[0]+'</b><span>'+a[1]+'</span></summary><dl>'+a[3].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'+(a[4]?'<div class="nota">'+a[4]+'</div>':'')+a[5].map(function(l){return '<a class="b" href="'+l[1]+'"'+(/^http/.test(l[1])?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>'}).join('')+'</details>'}).join('')+'</section>'}).join('');
+$('tapis').innerHTML=T.map(function(t){return '<button type="button" data-k="'+t[0]+'">'+t[1]+'</button>'}).join('');
+function tapis(k){var n=0;document.querySelectorAll('details').forEach(function(d){d.hidden=k!=='semua'&&d.dataset.t.split(' ').indexOf(k)<0;if(!d.hidden)n++});
+ K.forEach(function(g,i){var s=$('g'+i);s.hidden=!s.querySelector('details:not([hidden])')});
+ document.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+ $('kira').textContent=k==='semua'?n+' pilihan.':n+' pilihan patut dilihat dahulu. Semak syarat setiap satu.'}
+$('tapis').addEventListener('click',function(e){if(e.target.dataset.k)tapis(e.target.dataset.k)});tapis('semua');
+function v(i){return Math.max(0,parseFloat($(i).value)||0)}
+function saraan(){var b=v('is'),t=b*12,k=Math.min(500,t*.2);$('ih').innerHTML='Setahun <b>'+rm(t)+'</b>. Kerajaan tambah <b>'+rm(k)+'</b>.'+(t>=2500?' Ini sudah had setahun.':'')}
+$('is').addEventListener('input',saraan);saraan();
+function pinjam(){var p=v('pj'),t=v('pt'),u=p*v('pk')/100*t,h=Math.min(31,Math.max(1,v('ph'))),x=v('pu');
+ if(!p||!t){$('r1').textContent='Isi jumlah dan tahun dahulu';$('r2').textContent=$('r3').textContent='';return}
+ var b=(p+u)/(t*12),s=b/h;$('r1').textContent=rm(b)+' sebulan, '+rm(s)+' setiap hari berniaga';
+ $('r2').textContent='Pinjam '+rm(p)+' + caj '+rm(u)+' = bayar balik '+rm(p+u)+'.';
+ $('r3').textContent=!x?'':s>x?'Untung sehari tidak cukup untuk ansuran. Jangan pinjam sebanyak ini.':'Baki untung sehari selepas ansuran: '+rm(x-s)+'. Upah anda datang daripada baki ini.'}
+['pj','pk','pt','ph','pu'].forEach(function(i){$(i).addEventListener('input',pinjam)});pinjam();
+})();
+</script>
+</body>
+</html>
