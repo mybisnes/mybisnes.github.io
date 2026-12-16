@@ -72,11 +72,12 @@ footer{background:var(--ink);color:#fff;padding:30px 0;font-size:17px}footer p+p
 <div class="m"><label for="tetap">Sewa, minyak dan bil (RM)</label><small>Bayaran bulanan? Bahagi dengan hari berniaga</small><div class="ubah"><input id="tetap" type="number" inputmode="decimal" min="0" step="any" data-l="5"></div></div>
 </fieldset>
 <fieldset><legend><h2>Pekerja</h2></legend>
-<div class="m"><label for="orang">Berapa orang pekerja?</label><small>Jangan kira diri sendiri. Isteri, suami atau anak yang bekerja pun dikira</small><div class="ubah"><input id="orang" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" data-l="1"></div></div>
+<div class="m"><label for="orang">Berapa orang pekerja, selain anda?</label><small>Contoh: suami tuan bisnes, isteri dan anak membantu. Isi 2.</small><div class="ubah"><input id="orang" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" data-l="1"></div></div>
+<p id="ramai" style="font-weight:700;color:var(--ungu)" aria-live="polite"></p>
 <div id="upahp"></div>
 <div class="m" id="mc" hidden><label for="carump">KWSP, PERKESO dan SIP pekerja</label><select id="carump"><option value="1">Kira sekali</option><option value="0">Jangan kira, bandingkan sahaja</option></select></div>
 </fieldset>
-<fieldset><legend><h2>Upah saya</h2></legend>
+<fieldset><legend><h2>Upah saya (tuan bisnes)</h2></legend>
 <div class="m"><label for="gaji">Upah yang saya mahu sebulan (RM)</label><div class="ubah"><input id="gaji" type="number" inputmode="decimal" min="0" step="any" data-l="50"></div></div>
 <div class="m"><label for="hari">Hari berniaga sebulan</label><div class="ubah"><input id="hari" type="number" inputmode="numeric" min="1" max="31" step="1" data-l="1"></div></div>
 <details id="carum"><summary>Tambah KWSP dan PERKESO untuk diri sendiri</summary>
@@ -119,7 +120,7 @@ function sosial(g){if(g<=0)return[0,0,0];var R=[[30,.4,.1,.05],[50,.7,.2,.1],[70
  for(var i=0;i<R.length;i++)if(g<=R[i][0])return R[i].slice(1);
  var t=Math.min(6000,Math.ceil(g/100-1e-9)*100)-50;return[Math.round(t*.125)/10+t*.005,t*.005,t*.002]}
 function kos(d){return P.map(function(p){var g=Math.round(p[1]*d*100)/100,k=kwsp(g),c=sosial(g);return{n:p[0],h:p[1],g:g,km:k[0],kp:k[1],pm:c[0]+c[2],pp:c[1]+c[2]}})}
-function senarai(){$('orang').value=P.length;$('mc').hidden=!P.length;
+function senarai(){$('orang').value=P.length;$('mc').hidden=!P.length;$('ramai').textContent=P.length?'Anda + '+P.length+' pekerja = '+(P.length+1)+' orang bekerja':'Anda bekerja seorang diri';
  $('upahp').innerHTML=P.map(function(p,i){return '<div class="m"><label for="p'+i+'">Upah '+esc(p[0])+' sehari (RM)</label><small id="j'+i+'"></small><div class="ubah"><input id="p'+i+'" type="number" inputmode="decimal" min="0" step="any" data-l="5" value="'+p[1]+'"></div></div>'}).join('');
  P.forEach(function(p,i){var f=function(){p[1]=v('p'+i);tukar()};butang('p'+i,f);$('p'+i).addEventListener('input',f)})}
 function bilang(){var n=Math.min(10,Math.floor(v('orang')));while(P.length>n)P.pop();while(P.length<n)P.push(['pekerja '+(P.length+1),P.length?P[P.length-1][1]:70]);senarai();tukar()}
