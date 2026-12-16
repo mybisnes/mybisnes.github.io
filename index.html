@@ -96,6 +96,7 @@ footer{background:var(--ink);color:#fff;padding:34px 0;font-size:17px}footer p+p
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style>@media(max-width:480px){.resit .akhir b{font-size:32px}}.jalan{display:block;font-size:15px;font-weight:400;line-height:1.45;color:var(--ink);margin-top:2px}.bantu{border:2px solid var(--garis);border-radius:12px;background:#fff;padding:0 14px;margin:12px 0 18px}.bantu summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:48px}.bantu p{margin:0 0 12px}.bantu label{margin-bottom:12px}.bantu button{font:inherit;border:0;cursor:pointer;margin:0 0 14px}.bantu button:disabled{opacity:.45;cursor:default}</style>
 </head>
 <body>
 <header class="hero"><div class="w">
@@ -134,15 +135,20 @@ footer{background:var(--ink);color:#fff;padding:34px 0;font-size:17px}footer p+p
 <section id="untung" class="kabut"><div class="w"><h2>Kira untung sebenar</h2>
  <p class="lede">Angka contoh: Kak Yah jual 40 bungkus nasi lemak sehari. Tukar kepada angka anda.</p>
  <div class="dua"><div class="medan">
- <label>Harga jual satu (RM)<input id="h" type="number" inputmode="decimal" min="0" step="0.1" value="5"></label>
- <label>Kos satu (RM)<small>Bahan, gas dan bungkusan</small><input id="k" type="number" inputmode="decimal" min="0" step="0.1" value="3.3"></label>
+ <label>Harga jual satu (RM)<input id="h" type="number" inputmode="decimal" min="0" step="any" value="5"></label>
+ <label>Kos satu (RM)<small>Bahan, gas dan bungkusan</small><input id="k" type="number" inputmode="decimal" min="0" step="any" value="3.3"></label>
+ <details class="bantu"><summary>Tak tahu kos satu? Kira di sini</summary>
+ <p>Campur semua duit yang keluar untuk sekali buat: bahan, gas, plastik, sudu. Kemudian bahagi dengan berapa yang siap.</p>
+ <label>Jumlah modal sekali buat (RM)<input id="bm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Contoh: 132"></label>
+ <label>Dapat berapa bungkus atau unit?<input id="bu" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 40"></label>
+ <p id="bj" aria-live="polite"></p><button type="button" class="butang" id="bg" disabled>Guna kos ini</button></details>
  <label>Berapa terjual sehari?<input id="q" type="number" inputmode="numeric" min="0" step="1" value="40"></label>
  <label>Kos tetap sehari (RM)<small>Sewa tapak, minyak motor</small><input id="t" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
  </div><div class="resit" style="background:#fff" aria-live="polite">
- <div><span>Untung satu jualan</span><b id="u1"></b></div>
- <div><span>Untung semua jualan</span><b id="u2"></b></div>
- <div><span>Tolak kos tetap</span><b id="u3"></b></div>
- <div class="akhir" id="ua"><span>Untung sehari</span><b id="u4"></b></div>
+ <div><span><span id="l1">Untung satu jualan</span><small class="jalan" id="j1"></small></span><b id="u1"></b></div>
+ <div><span><span id="l2">Untung semua jualan</span><small class="jalan" id="j2"></small></span><b id="u2"></b></div>
+ <div><span>Tolak kos tetap<small class="jalan" id="j3"></small></span><b id="u3"></b></div>
+ <div class="akhir" id="ua"><span><span id="ul">Untung sehari</span><small class="jalan" id="j4"></small></span><b id="u4"></b></div>
  <p id="pulang"></p><p>Upah anda sendiri belum ditolak lagi. Cukup atau tidak?</p>
  <a class="butang" href="gaji/">Kira gaji sendiri</a></div></div>
 </div></section>
@@ -214,9 +220,13 @@ function papan(){var v=$('nama').value.trim(),p=$('papan');p.textContent=v||'Nam
 $('nama').value=S.get('papan')||'';$('nama').addEventListener('input',papan);papan();
 function rm(n){return (n<0?'– ':'')+'RM'+Math.abs(n).toFixed(2)}
 function kira(){var h=+$('h').value||0,k=+$('k').value||0,q=+$('q').value||0,t=+$('t').value||0,u=Math.round((h-k)*100)/100,a=u*q-t;
- $('u1').textContent=rm(u);$('u2').textContent=rm(u*q);$('u3').textContent=rm(t);$('u4').textContent=rm(a);$('ua').className='akhir'+(a<0?' rugi':'');$('ua').firstElementChild.textContent=a<0?'Rugi sehari':'Untung sehari';
+ $('u1').textContent=rm(u);$('u2').textContent=rm(u*q);$('u3').textContent=rm(t);$('u4').textContent=rm(a);$('ua').className='akhir'+(a<0?' rugi':'');$('ul').textContent=a<0?'Rugi sehari':'Untung sehari';
+ $('l1').textContent=(u<0?'Rugi':'Untung')+' satu jualan';$('l2').textContent=(u<0?'Rugi':'Untung')+' semua jualan';$('j1').textContent='Harga jual '+rm(h)+' − kos '+rm(k);$('j2').textContent=rm(u)+' × '+q+' terjual';$('j3').textContent='Kena bayar walaupun tiada jualan';$('j4').textContent=rm(u*q)+' − '+rm(t)+' kos tetap';
  $('pulang').textContent=u>0?(t>0?'Perlu jual '+Math.ceil(Math.round(t/u*1e6)/1e6)+' untuk tutup kos tetap. Selepas itu baru untung.':''):'Harga jual belum menutup kos. Naikkan harga atau kurangkan kos.'}
 ['h','k','q','t'].forEach(function(i){$(i).addEventListener('input',kira)});kira();
+var kos=0;function bahagi(){var m=+$('bm').value||0,n=+$('bu').value||0;kos=m>0&&n>0?Math.ceil(Math.round(m/n*1e6)/1e4)/100:0;$('bg').disabled=!kos;$('bj').textContent=kos?rm(m)+' ÷ '+n+' = '+rm(kos)+' kos untuk satu'+(Math.abs(kos*n-m)>.001?' (dibundarkan ke atas)':''):''}
+['bm','bu'].forEach(function(i){$(i).addEventListener('input',bahagi)});bahagi();
+$('bg').addEventListener('click',function(){$('k').value=kos.toFixed(2);kira();$('k').focus()});
 document.querySelectorAll('.semak').forEach(function(u){var b=[].slice.call(u.querySelectorAll('input')),n=u.dataset.simpan,s=S.get(n)||'',o=u.nextElementSibling;
  b.forEach(function(x,i){x.checked=s[i]==='1'});
  function f(){var c=b.filter(function(x){return x.checked}).length;S.set(n,b.map(function(x){return x.checked?1:0}).join(''));
